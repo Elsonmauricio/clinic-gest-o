@@ -24,6 +24,17 @@ export function getSessionCookieOptions(
     host === "" ||
     host.endsWith(".localhost");
 
+  // Em produção, usar SameSite=Strict para maior proteção CSRF
+  if (process.env.NODE_ENV === "production") {
+    return {
+      domain: undefined,
+      httpOnly: true,
+      path: "/",
+      sameSite: "strict",
+      secure: true,
+    };
+  }
+
   // Em HTTP local, SameSite=None exige Secure=true; o navegador rejeita o cookie.
   // Lax + secure:false faz a sessão funcionar no mesmo site (ex.: localhost:3000).
   if (local || !isSecureRequest(req)) {

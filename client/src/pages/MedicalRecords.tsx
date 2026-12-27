@@ -22,7 +22,7 @@ export function MedicalRecordsPage({ patientId }: { patientId: number }) {
   const utils = trpc.useUtils();
 
   const { data: records, isLoading } = trpc.medicalRecords.getByPatient.useQuery({ patientId });
-  const { data: patient } = trpc.patients.getById.useQuery({ id: patientId });
+  const { data: patient } = trpc.patient.getById.useQuery({ id: patientId });
 
   const createRecord = trpc.medicalRecords.create.useMutation({
     onSuccess: () => {

@@ -1,13 +1,17 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, staffProcedure } from "../_core/trpc";
 import { medicalRecords } from "../../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
+import { canAccessPatientData } from "../_core/permissions";
 
 export const medicalRecordsRouter = router({
   // Lista prontuários de um paciente específico
   getByPatient: protectedProcedure
     .input(z.object({ patientId: z.number() }))
     .query(async ({ ctx, input }) => {
+      if (!ctx.user || !canAccessPatientData(ctx.user, input.patientId)) {
+        throw new Error("Acesso negado: não tem permissão para ver prontuários deste paciente");
+      }
       return await ctx.db
         .select()
         .from(medicalRecords)
@@ -16,7 +20,7 @@ export const medicalRecordsRouter = router({
     }),
 
   // Cria um novo prontuário/nota clínica
-  create: protectedProcedure
+  create: staffProcedure
     .input(z.object({
       patientId: z.number(),
       symptoms: z.string().min(1, "Sintomas são obrigatórios"),
@@ -25,6 +29,9 @@ export const medicalRecordsRouter = router({
       prescription: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
+      if (!ctx.user || !canAccessPatientData(ctx.user, input.patientId)) {
+        throw new Error("Acesso negado: não tem permissão para criar prontuário para este paciente");
+      }
       const [result] = await ctx.db.insert(medicalRecords).values({
         ...input,
         createdAt: new Date(),

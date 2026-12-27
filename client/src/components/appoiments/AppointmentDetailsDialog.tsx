@@ -65,7 +65,7 @@ export function AppointmentDetailsDialog({
               <User className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-medium">Médico</p>
-                <p className="text-sm text-muted-foreground">{appt.doctorName} ({appt.specialty})</p>
+                <p className="text-sm text-muted-foreground">{appt.doctorName} ({appt.specialty ?? "—"})</p>
               </div>
             </div>
           </div>

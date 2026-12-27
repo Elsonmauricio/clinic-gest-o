@@ -27,19 +27,21 @@ function Router() {
 
   if (isLoading) return <LoadingFallback />;
 
+  const role = auth?.user?.role;
+
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Switch>
         <Route path={"\\"} component={Home} />
         <Route path={"/patients"} component={Patients} />
-        {/* Exemplo de rota protegida: apenas Admin vê médicos */}
-        {auth?.user?.role === 'admin' && <Route path={"/doctors"} component={Doctors} />}
-        <Route path={"/specialties"} component={Specialties} />
+        {/* Médicos: apenas admin */}
+        {role === "admin" && <Route path={"/doctors"} component={Doctors} />}
+        {/* Especialidades: admin e staff */}
+        {(role === "admin" || role === "user") && <Route path={"/specialties"} component={Specialties} />}
         <Route path={"/appointments"} component={Appointments} />
         <Route path="/records/:patientId">
           {(params) => <MedicalRecordsPage patientId={Number(params.patientId)} />}
         </Route>
-       
       </Switch>
     </Suspense>
   );

@@ -23,15 +23,13 @@ export default function Appointments() {
   const { data: specialties } = trpc.specialty.list.useQuery();
 
   const createMutation = trpc.appointment.create.useMutation({
-    onSuccess: data => {
-      toast.success(
-        data?.message ?? "Consulta agendada com sucesso"
-      );
+    onSuccess: () => {
+      toast.success("Consulta agendada com sucesso");
       setIsDialogOpen(false);
       refetch();
     },
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Erro ao agendar consulta");
     },
   });
 
@@ -40,8 +38,8 @@ export default function Appointments() {
       toast.success("Consulta cancelada com sucesso");
       refetch();
     },
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Erro ao cancelar consulta");
     },
   });
 
@@ -208,7 +206,9 @@ export default function Appointments() {
                         <TableCell>
                           {new Date(appointment.appointmentDate).toLocaleDateString('pt-PT')}
                         </TableCell>
-                        <TableCell>{appointment.appointmentTime}</TableCell>
+                        <TableCell>
+                          {new Date(appointment.appointmentDate).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}
+                        </TableCell>
                         <TableCell>
                           <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${getStatusBadge(appointment.status)}`}>
                             {getStatusLabel(appointment.status)}

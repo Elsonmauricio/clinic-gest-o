@@ -9,13 +9,13 @@ export const specialtyRouter = router({
   }),
 
   create: protectedProcedure
-    .input(z.object({ name: z.string().min(1), description: z.string() }))
+    .input(z.object({ name: z.string().min(1), description: z.string().optional() }))
     .mutation(async ({ ctx, input }) => {
       return await ctx.db.insert(specialties).values(input);
     }),
 
   update: protectedProcedure
-    .input(z.object({ id: z.number(), name: z.string(), description: z.string() }))
+    .input(z.object({ id: z.number(), name: z.string().optional(), description: z.string().optional() }))
     .mutation(async ({ ctx, input }) => {
       return await ctx.db.update(specialties).set(input).where(eq(specialties.id, input.id));
     }),

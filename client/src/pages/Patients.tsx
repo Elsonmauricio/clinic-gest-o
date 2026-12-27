@@ -108,29 +108,29 @@ export default function Patients() {
                       ? {
                           name: editingPatient.name,
                           email: editingPatient.email,
-                          phone: editingPatient.phone,
-                          dateOfBirth: new Date(
-                            editingPatient.dateOfBirth as unknown as string
-                          )
-                            .toISOString()
-                            .slice(0, 10),
-                          cpf: editingPatient.cpf,
-                          address: editingPatient.address ?? "",
-                          city: editingPatient.city ?? "",
-                          state: editingPatient.state ?? "",
-                          zipCode: editingPatient.zipCode ?? "",
-                          emergencyContact: editingPatient.emergencyContact ?? "",
-                          emergencyPhone: editingPatient.emergencyPhone ?? "",
+                      phone: editingPatient.phone ?? "",
+                      dateOfBirth: new Date(
+                        editingPatient.dateOfBirth as unknown as string
+                      )
+                        .toISOString()
+                        .slice(0, 10),
+                      cpf: editingPatient.cpf,
+                      address: editingPatient.address ?? "",
+                      city: editingPatient.city ?? "",
+                      state: editingPatient.state ?? "",
+                      zipCode: editingPatient.zipCode ?? "",
+                      emergencyContact: editingPatient.emergencyContact ?? "",
+                      emergencyPhone: editingPatient.emergencyPhone ?? "",
                         }
                       : undefined
                   }
                   onSubmit={data => {
-                    if (editingPatient) {
-                      updateMutation.mutate({
-                        id: editingPatient.id,
-                        data,
-                      });
-                    } else {
+                     if (editingPatient) {
+                       updateMutation.mutate({
+                         id: editingPatient.id,
+                         ...data,
+                       });
+                     } else {
                       createMutation.mutate(data);
                     }
                   }}

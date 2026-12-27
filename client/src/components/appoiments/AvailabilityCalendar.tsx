@@ -28,10 +28,10 @@ export function AvailabilityCalendar({
           locale={ptBR}
           disabled={[
             { dayOfWeek: [0] }, // Domingo sempre desabilitado
-            ...(availability?.disabledDates || []).map(d => new Date(d))
+            ...(doctor?.disabledDates || []).map(d => new Date(d))
           ]}
           modifiers={{
-            available: (availability?.availableDates || []).map(d => new Date(d))
+            available: (doctor?.availableDates || []).map(d => new Date(d))
           }}
           modifiersClassNames={{
             available: "bg-primary/10 text-primary font-bold"

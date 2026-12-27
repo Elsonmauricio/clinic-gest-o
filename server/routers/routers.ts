@@ -1,10 +1,12 @@
 import { router } from "../_core/trpc";
 import { authRouter } from "./auth";
-import { patientRouter } from "./patient"; // Verifique se moveu os ficheiros para esta pasta
-import { doctorRouter } from "./doctor";   // Verifique se moveu os ficheiros para esta pasta
+import { patientRouter } from "./patient";
+import { doctorRouter } from "./doctor";
 import { specialtyRouter } from "./specialty";
 import { appointmentRouter } from "./appointment";
 import { medicalRecordsRouter } from "./medicalRecords";
+import { statisticsRouter } from "./statistics";
+import { systemRouter } from "../_core/systemRouter";
 
 export const appRouter = router({
   auth: authRouter,
@@ -12,7 +14,9 @@ export const appRouter = router({
   doctor: doctorRouter,
   specialty: specialtyRouter,
   appointment: appointmentRouter,
-  medicalRecords: medicalRecordsRouter, // Adicionado o router de prontuários médicos
+  medicalRecords: medicalRecordsRouter,
+  statistics: statisticsRouter,
+  system: systemRouter,
 });
 
 export type AppRouter = typeof appRouter;

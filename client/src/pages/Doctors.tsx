@@ -21,17 +21,14 @@ export default function Doctors() {
   const { data: specialties } = trpc.specialty.list.useQuery();
 
   const createMutation = trpc.doctor.create.useMutation({
-    onSuccess: data => {
-      toast.success(
-        data?.message ??
-          "Médico criado com sucesso"
-      );
+    onSuccess: () => {
+      toast.success("Médico criado com sucesso");
       setIsDialogOpen(false);
       setEditingId(null);
       refetch();
     },
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Erro ao criar médico");
     },
   });
 
@@ -40,8 +37,8 @@ export default function Doctors() {
       toast.success("Médico removido com sucesso");
       refetch();
     },
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Erro ao remover médico");
     },
   });
 
@@ -52,8 +49,8 @@ export default function Doctors() {
       setEditingId(null);
       refetch();
     },
-    onError: error => {
-      toast.error(error.message);
+    onError: (error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Erro ao atualizar médico");
     },
   });
 
@@ -119,21 +116,21 @@ export default function Doctors() {
                 <DoctorForm
                   specialties={specialties || []}
                   initialData={
-                    editingDoctor
-                      ? {
-                          name: editingDoctor.name,
-                          email: editingDoctor.email,
-                          phone: editingDoctor.phone,
-                          specialtyId: editingDoctor.specialtyId,
-                          bio: editingDoctor.bio ?? "",
-                        }
+                     editingDoctor
+                       ? {
+                           name: editingDoctor.name,
+                           email: editingDoctor.email,
+                           phone: editingDoctor.phone ?? "",
+                           specialtyId: editingDoctor.specialtyId,
+                           bio: editingDoctor.bio ?? "",
+                         }
                       : undefined
                   }
                   onSubmit={data => {
                     if (editingDoctor) {
                       updateMutation.mutate({
                         id: editingDoctor.id,
-                        data,
+                        ...data,
                       });
                     } else {
                       createMutation.mutate(data);

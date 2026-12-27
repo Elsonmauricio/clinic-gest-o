@@ -110,16 +110,16 @@ export default function Specialties() {
                         }
                       : undefined
                   }
-                  onSubmit={data => {
-                    if (editingSpecialty) {
-                      updateMutation.mutate({
-                        id: editingSpecialty.id,
-                        data,
-                      });
-                    } else {
-                      createMutation.mutate(data);
-                    }
-                  }}
+                   onSubmit={data => {
+                     if (editingSpecialty) {
+                       updateMutation.mutate({
+                         id: editingSpecialty.id,
+                         ...data,
+                       });
+                     } else {
+                       createMutation.mutate(data);
+                     }
+                   }}
                   isLoading={
                     createMutation.isPending || updateMutation.isPending
                   }

@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { sql } from "drizzle-orm";
 import { notifyOwner } from "./notification";
 import { adminProcedure, publicProcedure, router } from "./trpc";
+import { getDb } from "../db";
 
 export const systemRouter = router({
   health: publicProcedure
@@ -9,9 +11,23 @@ export const systemRouter = router({
         timestamp: z.number().min(0, "timestamp cannot be negative"),
       })
     )
-    .query(() => ({
-      ok: true,
-    })),
+    .query(async () => {
+      const db = await getDb();
+      let dbStatus = "disconnected";
+      try {
+        if (db) {
+          await db.execute(sql`SELECT 1`);
+          dbStatus = "connected";
+        }
+      } catch {
+        dbStatus = "error";
+      }
+      return {
+        ok: true,
+        db: dbStatus,
+        timestamp: Date.now(),
+      };
+    }),
 
   notifyOwner: adminProcedure
     .input(

@@ -38,6 +38,7 @@ export const doctors = mysqlTable("doctors", {
   phone: varchar("phone", { length: 20 }),
   specialtyId: int("specialty_id").notNull(),
   licenseNumber: varchar("license_number", { length: 50 }).notNull().unique(),
+  bio: text("bio"), // Biografia profissional do médico
   availability: json("availability"), // Ex: { monday: { start: '08:00', end: '18:00' }, ... }
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: datetime("created_at").default(new Date()).notNull(),
@@ -63,6 +64,12 @@ export const patients = mysqlTable("patients", {
   phone: varchar("phone", { length: 20 }),
   cpf: varchar("cpf", { length: 14 }).notNull().unique(),
   dateOfBirth: datetime("date_of_birth").notNull(),
+  address: varchar("address", { length: 255 }),
+  city: varchar("city", { length: 100 }),
+  state: varchar("state", { length: 100 }),
+  zipCode: varchar("zip_code", { length: 20 }),
+  emergencyContact: varchar("emergency_contact", { length: 255 }),
+  emergencyPhone: varchar("emergency_phone", { length: 20 }),
   medicalHistory: text("medical_history"),
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: datetime("created_at").default(new Date()).notNull(),

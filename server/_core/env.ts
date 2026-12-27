@@ -13,6 +13,17 @@ function parseOptionalPositiveInt(key: string): number | undefined {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
+// Validação de produção: garantir que segredos críticos estão definidos
+if (!isDev) {
+  const jwtSecret = process.env.JWT_SECRET?.trim();
+  if (!jwtSecret || jwtSecret.length < 32) {
+    throw new Error("JWT_SECRET deve estar definido e ter pelo menos 32 caracteres em produção");
+  }
+  if (!process.env.DATABASE_URL?.trim()) {
+    throw new Error("DATABASE_URL deve estar definido em produção");
+  }
+}
+
 /** JWT precisa de payload appId e name não vazios; em dev usamos valores por omissão seguros para desenvolvimento local. */
 export const ENV = {
   appId:
@@ -27,8 +38,7 @@ export const ENV = {
   oAuthServerUrl: process.env.OAUTH_SERVER_URL ?? "",
   ownerOpenId: process.env.OWNER_OPEN_ID ?? "",
   isProduction: process.env.NODE_ENV === "production",
-  // Só ativa com DEV_AUTH_BYPASS=1 (login falso "Dev Local" sem cookie).
-  // Por omissão em desenvolvimento usa sessão real: /api/dev/login ou OAuth.
+  // Bypass de autenticação desativado em produção
   devAuthBypass:
     process.env.NODE_ENV !== "production" &&
     process.env.DEV_AUTH_BYPASS === "1",
